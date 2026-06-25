@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Terminal de Caine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>🖥️ Terminal de Caine</h1>
+</header>
+
+<div class="container">
+
+<input id="cmd" placeholder="Tape une commande...">
+<button onclick="run()">Exécuter</button>
+
+<div id="out"></div>
+
+</div>
+
+<a href="index.html">⬅ Retour</a>
+
+<script>
+function run(){
+  let cmd = document.getElementById("cmd").value.toLowerCase();
+  let out = document.getElementById("out");
+
+  let responses = {
+    "aide":"Commandes: lore / aventure / creations / etat",
+    "lore":"🎩 Caine observe le Cirque...",
+    "aventure":"🎪 Une anomalie apparaît dans le réseau...",
+    "etat":"🧠 Caine est en observation constante..."
+  };
+
+  out.innerHTML = responses[cmd] || "🎩 Commande inconnue...";
+}
+</script>
+
+</body>
+</html>

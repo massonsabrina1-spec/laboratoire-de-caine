@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratoire de Caine - Créations</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #141428, #07070f);
+      color: #ffffff;
+    }
+
+    header {
+      background: linear-gradient(90deg, #00ffd5, #7a5cff);
+      padding: 20px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      color: black;
+      box-shadow: 0 0 20px #00ffd5;
+    }
+
+    .container {
+      padding: 25px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .file {
+      background: rgba(255,255,255,0.05);
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 4px solid #00ffd5;
+      backdrop-filter: blur(6px);
+      transition: 0.2s;
+    }
+
+    .file:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px rgba(0,255,213,0.4);
+    }
+
+    .file a {
+      color: #00ffd5;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .file p {
+      margin: 5px 0 0 0;
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    .empty {
+      text-align: center;
+      margin-top: 60px;
+      color: #777;
+      font-size: 18px;
+    }
+
+    .glow {
+      text-shadow: 0 0 10px #00ffd5;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🎪 Laboratoire de Caine — Créations
+</header>
+
+<div class="container" id="files">
+  <p class="empty glow">Chargement des créations du cirque...</p>
+</div>
+
+<script>
+async function loadFiles() {
+
+  const container = document.getElementById("files");
+
+  try {
+    const res = await fetch("generated_files/index.json");
+
+    if (!res.ok) {
+      container.innerHTML = "<p class='empty'>Aucune création trouvée dans le laboratoire.</p>";
+      return;
+    }
+
+    const data = await res.json();
+
+    container.innerHTML = "";
+
+    if (!data.files || data.files.length === 0) {
+      container.innerHTML = "<p class='empty'>Le laboratoire est vide...</p>";
+      return;
+    }
+
+    data.files.forEach(file => {
+
+      const div = document.createElement("div");
+      div.className = "file";
+
+      div.innerHTML = `
+        <a href="${file.path}" target="_blank">📄 ${file.name}</a>
+        <p>👤 Créé par : ${file.author}</p>
+      `;
+
+      container.appendChild(div);
+    });
+
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = "<p class='empty'>Erreur de chargement du laboratoire.</p>";
+  }
+}
+
+loadFiles();
+</script>
+
+</body>
+</html>

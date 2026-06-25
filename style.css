@@ -1,0 +1,84 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+/* HEADER STYLE CAINE */
+header {
+    background: linear-gradient(90deg, #ff0000, #ff8800);
+    padding: 30px;
+    box-shadow: 0 0 25px #ff5500;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px black;
+}
+
+/* CONTAINERS */
+.menu, .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+/* CARTES STYLE LABO */
+.card {
+    background: #1e1e1e;
+    border: 2px solid #ff8800;
+    border-radius: 15px;
+    padding: 20px;
+    width: 220px;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 136, 0, 0.2);
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff8800;
+}
+
+/* LIENS */
+a {
+    color: #ffcc00;
+    text-decoration: none;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+/* TERMINAL */
+input {
+    padding: 10px;
+    width: 220px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button {
+    margin-left: 10px;
+    padding: 10px 15px;
+    background: #ff8800;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+}
+
+button:hover {
+    background: #ffaa00;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    opacity: 0.6;
+}

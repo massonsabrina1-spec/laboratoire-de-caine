@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>🎪 Cirque Numérique - Lore</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1a1a2e, #000);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 32px;
+    color: #ffcc00;
+}
+
+#container {
+    display: flex;
+    margin-top: 20px;
+}
+
+#characters {
+    width: 30%;
+    padding: 20px;
+    border-right: 2px solid #333;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffcc00;
+    color: black;
+}
+
+#viewer {
+    width: 70%;
+    padding: 20px;
+}
+
+#title {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+iframe {
+    width: 90%;
+    height: 400px;
+    border: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎪 LORE DU CIRQUE NUMÉRIQUE</h1>
+
+<div id="container">
+
+    <!-- PERSONNAGES -->
+    <div id="characters">
+
+        <h2>Personnages</h2>
+
+<button onclick="playVideo('https://www.youtube.com/embed/kJQlHqLf-aE','Jax')">Jax</button>
+<button onclick="playVideo('https://www.youtube.com/embed/PycGT7Ub-Ng','Pomni')">Pomni</button>
+<button onclick="playVideo('https://www.youtube.com/embed/WkHwClNkp60','Kinger')">Kinger</button>
+<button onclick="playVideo('https://www.youtube.com/embed/u61fUWCKAG4','Ragatha')">Ragatha</button>
+<button onclick="playVideo('https://www.youtube.com/embed/KZDs1Xn-dcQ','Zooble')">Zooble</button>
+<button onclick="playVideo('https://www.youtube.com/embed/FnudllBQBL4','Gangle')">Gangle</button>
+<button onclick="playVideo('https://www.youtube.com/embed/O6CbJO9Jfms','Caine')">Caine</button>
+
+    </div>
+
+    <!-- VIEWER -->
+    <div id="viewer">
+
+        <div id="title">🎭 Clique sur un personnage</div>
+
+        <div id="player"></div>
+
+    </div>
+
+</div>
+
+<script>
+function playVideo(url, name) {
+
+    document.getElementById("title").innerText = "🎭 " + name;
+
+    document.getElementById("player").innerHTML = `
+        <iframe src="${url}?autoplay=1&mute=0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen></iframe>
+    `;
+}
+</script>
+
+</body>
+</html>
